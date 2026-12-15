@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import loadCell from '../assets/img/load-cell.jpg';
+import Story from '../components/home/Story.astro';
+import Coverage from '../components/home/Coverage.astro';
+import { routes } from '../data/site';
+import commandRoom from '../assets/img/command-room.webp';
+import vehicleGate from '../assets/img/vehicle-gate.webp';
+import warehouse from '../assets/img/warehouse-floor.webp';
+
+const services = ['CCTV systems', 'IT network backbones', 'Entrance automation', 'Turnstiles & flap barriers', 'Boom barriers & ANPR', 'Parcel track & trace', 'Perimeter security', 'SCAIME weighing'];
+---
+<Base title="Intsys Technologies | CCTV, networks and entrance automation in Mumbai & Pune" description="CCTV, IT networks and entrance automation for the manufacturing, warehousing and logistics industries in Mumbai and Pune, since 2003. SCAIME weighing solutions across India.">
+  <section class="hero home-hero" data-hero>
+    <div class="hero-bg" data-hero-bg aria-hidden="true">
+      <Photo src={commandRoom} alt="" eager />
+      <video id="hero-video" muted loop playsinline preload="none" tabindex="-1" data-desktop="/media/hero.mp4" data-mobile="/media/hero-mobile.mp4"></video>
+    </div>
+    <div class="wrap hero-fg" data-hero-fg>
+      <h1>Security that stays online when it matters.</h1>
+      <p>CCTV, IT networks and entrance automation for the manufacturing, warehousing and logistics industries in Mumbai and Pune, since 2003. SCAIME weighing solutions across India.</p>
+      <div class="actions"><a href={routes.contact} class="btn">Book a site survey</a></div>
+    </div>
+    <div class="wrap strip" data-hero-strip>
+      <div class="stats">
+        <div><b>20+ yrs</b><span>in industrial security</span></div>
+        <div><b>12,000+</b><span>cameras deployed</span></div>
+        <div><b>400+</b><span>locations in India</span></div>
+        <div><b>100% SLA</b><span>on-ground maintenance</span></div>
+      </div>
+    </div>
+    <button type="button" class="pause" id="hero-pause" hidden aria-label="Pause background video">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path class="i-pause" d="M6 5h4v14H6zM14 5h4v14h-4z" /><path class="i-play" d="M8 5v14l11-7z" /></svg>
+    </button>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div>
+    {[0, 1].map(() => services.map((s) => (<><span>{s}</span><span>/</span></>)))}
+  </div></div>
+
+  <section class="solutions">
+    <div class="wrap split-head" data-reveal>
+      <h2>Two specialisms.<br />One accountable partner.</h2>
+      <p class="muted">Security projects are designed, installed and maintained by our team in Mumbai and Pune. Weighing and measurement from SCAIME is supplied and supported anywhere in India.</p>
+    </div>
+    <div class="panels">
+      <a href={routes.security}>
+        <div class="pic"><Photo src={vehicleGate} alt="Guard checking a truck at a factory gate with a boom barrier" sizes="(max-width: 860px) 100vw, 60vw" /></div>
+        <div class="panel-copy"><span class="where">Mumbai & Pune</span><h3>Security</h3><p>Integrated surveillance, entrance automation, parcel track & trace and vehicle access for plants, warehouses and campuses.</p><span class="link">Explore security →</span></div>
+      </a>
+      <a href={routes.weighing}>
+        <div class="pic cell-pic"><Photo src={loadCell} alt="Aluminium beam load cell with its cable on a workshop bench" sizes="(max-width: 860px) 100vw, 60vw" /></div>
+        <div class="panel-copy"><span class="where">Across India</span><h3>Weighing with SCAIME</h3><p>Weighing & automation, tests & measurements and fibre-optic measurement, with our application design and local sales & service.</p><span class="link">Explore weighing →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <Story />
+
+  <section class="case">
+    <Photo src={warehouse} alt="Warehouse with rows of pallet racking, workers and a forklift" data-drift />
+    <div class="wrap" data-reveal><div class="case-copy">
+      <div class="display big">12,000+</div>
+      <h2>cameras and barcode-linked track & trace across 400+ logistics locations.</h2>
+      <p>Pilferage curbed, and video proof of any parcel scan in seconds.</p>
+      <a class="link" href={routes.cases}>Read the case studies →</a>
+    </div></div>
+  </section>
+
+  <Coverage />
+  <CtaBand heading="Let's build a resilient security foundation together." label="Book a site survey" href={routes.contact} />
+</Base>
+
+<style>
+  .home-hero { min-height: min(860px, calc(100svh - var(--header))); }
+  .home-hero h1 { font-size: clamp(42px, 7vw, 104px); }
+  .home-hero .hero-fg { padding-top: clamp(96px, min(12vw, 11svh), 180px); padding-bottom: 56px; }
+  .hero-fg > p { max-width: 640px; }
+  /* The moving footage can be bright, so the text side gets extra shade. */
+  .home-hero::after { background: linear-gradient(90deg, rgba(12, 14, 17, 0.55), rgba(12, 14, 17, 0) 75%), linear-gradient(180deg, rgba(12, 14, 17, 0.35) 0%, rgba(12, 14, 17, 0.75) 55%, #0c0e11 100%); }
+  .strip { padding-bottom: 48px; }
+  .strip .stats { border-color: rgba(255, 255, 255, 0.2); }
+  video { opacity: 0; transition: opacity 1.2s; }
+  video.ready { opacity: 1; }
+  .pause { position: absolute; right: var(--gutter); top: 24px; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; background: rgba(12, 14, 17, 0.5); color: #fff; }
+  .i-play, .paused .i-pause { display: none; }
+  .paused .i-play { display: inline; }
+
+  .marquee { border-block: 1px solid rgba(255, 255, 255, 0.1); overflow: hidden; padding: 26px 0; }
+  .marquee div { display: flex; width: max-content; font-family: var(--display); font-stretch: 112%; font-size: clamp(20px, 1.8vw, 26px); font-weight: 500; color: #5c6470; white-space: nowrap; animation: marquee 50s linear infinite; }
+  .marquee span { margin-right: 40px; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  .solutions { padding-top: clamp(88px, 10vw, 140px); }
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; }
+  .panels > a { position: relative; min-height: 640px; display: flex; align-items: flex-end; overflow: hidden; color: var(--text); background: var(--slot); }
+  .pic { position: absolute; inset: 0; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .panels > a:hover .pic { transform: scale(1.04); }
+  .pic.cell-pic { bottom: 34%; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+  .cell-pic :global(img) { object-position: 30% 82%; }
+  .panels > a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 14, 17, 0) 30%, rgba(12, 14, 17, 0.92)); }
+  .panel-copy { position: relative; z-index: 1; padding: clamp(28px, 3.4vw, 48px); display: flex; flex-direction: column; gap: 14px; max-width: 560px; }
+  .where { font-size: 15px; color: var(--text-2); }
+  .panel-copy h3 { font-size: clamp(32px, 3.1vw, 44px); line-height: 1.02; }
+  .panel-copy p { font-size: 16px; line-height: 1.6; color: var(--text-2); }
+
+  .case { position: relative; margin-top: clamp(72px, 8vw, 120px); min-height: 680px; display: flex; align-items: center; overflow: hidden; isolation: isolate; }
+  .case > :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transform: scale(1.18); }
+  .case::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12, 14, 17, 0.95) 0%, rgba(12, 14, 17, 0.7) 50%, rgba(12, 14, 17, 0.15)); }
+  .case .wrap { padding-block: 80px; }
+  .case-copy { max-width: 620px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+  .big { font-size: clamp(64px, 8vw, 128px); line-height: 0.9; letter-spacing: -0.04em; }
+  .case h2 { font-size: clamp(22px, 2vw, 28px); line-height: 1.2; font-weight: 500; }
+  .case p { font-size: 17px; line-height: 1.65; color: var(--text-2); }
+
+  @media (max-width: 860px) {
+    .panels { grid-template-columns: 1fr; }
+    .panels > a { min-height: 520px; }
+    .case::before { background: rgba(12, 14, 17, 0.72); }
+    .case { min-height: 560px; }
+  }
+</style>
+
+<script>
+  // Background video: skipped for reduced motion and data-saver, paused off screen, and can be paused by hand.
+  const video = document.querySelector<HTMLVideoElement>('#hero-video')!;
+  const btn = document.querySelector<HTMLButtonElement>('#hero-pause')!;
+  const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !saveData) {
+    let userPaused = false;
+    video.src = matchMedia('(max-width: 860px)').matches ? video.dataset.mobile! : video.dataset.desktop!;
+    video.addEventListener('playing', () => { video.classList.add('ready'); btn.hidden = false; }, { once: true });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !userPaused) video.play().catch(() => {});
+      else video.pause();
+    }).observe(video);
+    btn.addEventListener('click', () => {
+      userPaused = !userPaused;
+      btn.classList.toggle('paused', userPaused);
+      btn.setAttribute('aria-label', userPaused ? 'Play background video' : 'Pause background video');
+      if (userPaused) video.pause(); else video.play().catch(() => {});
+    });
+  }
+</script>

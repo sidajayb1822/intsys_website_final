@@ -1,0 +1,9 @@
+---
+// Responsive image helper: several widths, WebP, lazy unless told otherwise.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { src: ImageMetadata; alt: string; sizes?: string; eager?: boolean; class?: string; [k: string]: unknown }
+const { src, alt, sizes = '100vw', eager = false, ...rest } = Astro.props;
+const widths = [480, 768, 1080, 1440, 1920].filter((w) => w < src.width).concat(Math.min(src.width, 1920));
+---
+<Image src={src} alt={alt} widths={widths} sizes={sizes} quality={80} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} {...rest} />

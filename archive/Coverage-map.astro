@@ -1,0 +1,78 @@
+---
+const W = 520, H = 560;
+type Node = { id: string; x: number; y: number; label: string; hub?: boolean };
+const views: { key: string; tab: string; text: string; map: string; nodes: Node[]; pairs: [string, string][] }[] = [
+  {
+    key: 'security', tab: 'Security',
+    text: 'Our engineering team at Mira Road, Thane handles site surveys, installation and SLA maintenance for security projects across Mumbai, Navi Mumbai and Pune.',
+    map: 'Schematic of Mumbai and Pune security coverage',
+    nodes: [
+      { id: 'm', x: 150, y: 270, label: 'Mumbai · Thane HQ', hub: true }, { id: 'p', x: 330, y: 350, label: 'Pune', hub: true },
+      { id: 'n', x: 205, y: 170, label: 'Navi Mumbai' }, { id: 'c', x: 250, y: 440, label: 'Pune industrial belt' },
+    ],
+    pairs: [['m', 'p'], ['m', 'n'], ['p', 'c'], ['n', 'p']],
+  },
+  {
+    key: 'weighing', tab: 'Weighing',
+    text: 'Through our partnership with SCAIME, we bring weighing and measurement solutions to industry across India, with in-house application design and local sales & service support.',
+    map: 'Schematic of pan-India SCAIME weighing coverage from Mira Road',
+    nodes: [
+      { id: 'm', x: 150, y: 330, label: 'Mira Road, Thane', hub: true }, { id: 'N', x: 250, y: 90, label: 'North' },
+      { id: 'E', x: 420, y: 230, label: 'East' }, { id: 'S', x: 260, y: 490, label: 'South' },
+      { id: 'C', x: 290, y: 260, label: 'Central' }, { id: 'W', x: 80, y: 200, label: 'West' },
+    ],
+    pairs: [['m', 'N'], ['m', 'E'], ['m', 'S'], ['m', 'C'], ['m', 'W']],
+  },
+];
+---
+<section class="wrap coverage">
+  <div class="left" data-reveal>
+    <h2>Security on the Mumbai–Pune corridor. Weighing across India.</h2>
+    <div class="tabs" role="tablist" aria-label="Coverage view" id="coverage-tabs">
+      {views.map((v, i) => (
+        <button type="button" role="tab" id={`tab-${v.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} aria-controls={`cov-${v.key} map-${v.key}`}>{v.tab}</button>
+      ))}
+    </div>
+    <div class="texts">
+      {views.map((v, i) => <p class="muted" role="tabpanel" id={`cov-${v.key}`} aria-labelledby={`tab-${v.key}`} hidden={i !== 0}>{v.text}</p>)}
+    </div>
+  </div>
+  <div class="map">
+    {views.map((v, i) => {
+      const at = Object.fromEntries(v.nodes.map((n) => [n.id, n]));
+      return (
+        <div role="img" aria-label={v.map} id={`map-${v.key}`} hidden={i !== 0}>
+          <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+            {v.pairs.map(([a, b]) => <line x1={at[a].x} y1={at[a].y} x2={at[b].x} y2={at[b].y} />)}
+          </svg>
+          {v.nodes.map((n) => (
+            <span class:list={['node', { hub: n.hub }]} style={`left:${(n.x / W) * 100}%;top:${(n.y / H) * 100}%`}><i></i>{n.label}</span>
+          ))}
+        </div>
+      );
+    })}
+    <small>Schematic, not to scale</small>
+  </div>
+</section>
+
+<style>
+  .coverage { padding-block: var(--space); display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 64px; align-items: center; }
+  .left { display: flex; flex-direction: column; gap: 24px; }
+  h2 { font-size: clamp(32px, 4vw, 56px); line-height: 1.04; }
+  .texts { min-height: 112px; }
+  .map { position: relative; aspect-ratio: 520 / 560; width: 100%; overflow: hidden; background: #12151a radial-gradient(rgba(163, 171, 182, 0.16) 1px, transparent 1px) 0 0 / 24px 24px; }
+  .map > div { position: absolute; inset: 0; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  line { stroke: var(--red-hi); stroke-width: 2; stroke-dasharray: 10 8; opacity: 0.8; animation: dash 0.9s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -18; } }
+  .node { position: absolute; display: flex; align-items: center; gap: 12px; white-space: nowrap; font-size: 13px; font-weight: 500; transform: translateY(-50%); }
+  .node i { width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--text-2); }
+  .node.hub i { width: 14px; height: 14px; margin-left: -7px; background: var(--red-hi); }
+  small { position: absolute; left: 20px; bottom: 18px; font-size: 12px; color: var(--text-4); }
+  @media (max-width: 1040px) { .coverage { grid-template-columns: minmax(0, 1fr); gap: 40px; } .map { max-width: 520px; } .texts { min-height: 0; } }
+</style>
+
+<script>
+  import { initTabs } from '../../scripts/tabs';
+  initTabs(document.getElementById('coverage-tabs')!);
+</script>

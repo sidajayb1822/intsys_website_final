@@ -1,0 +1,81 @@
+---
+type View = { key: string; tab: string; text: string; reach: string; reachNote: string; places: string[]; rows: [string, string][] };
+const views: View[] = [
+  {
+    key: 'security', tab: 'Security',
+    text: 'Our engineering team at Mira Road, Thane handles site surveys, installation and SLA maintenance for security projects across Mumbai, Navi Mumbai and Pune.',
+    reach: 'Mumbai–Pune', reachNote: 'Security projects',
+    places: ['Mumbai & Thane', 'Navi Mumbai', 'Pune', 'Pune industrial belt'],
+    rows: [
+      ['Base', 'Engineering team at Mira Road, Thane'],
+      ['We handle', 'Site surveys, installation and SLA maintenance'],
+    ],
+  },
+  {
+    key: 'weighing', tab: 'Weighing',
+    text: 'Through our partnership with SCAIME, we bring weighing and measurement solutions to industry across India, with in-house application design and local sales & service support.',
+    reach: 'Pan-India', reachNote: 'Weighing & measurement',
+    places: ['North', 'South', 'East', 'West', 'Central'],
+    rows: [
+      ['Base', 'Mira Road, Thane'],
+      ['Partner', 'SCAIME weighing and measurement solutions'],
+      ['We handle', 'In-house application design, local sales & service support'],
+    ],
+  },
+];
+---
+<section class="wrap coverage">
+  <div class="left" data-reveal>
+    <h2>Security on the Mumbai–Pune corridor. Weighing across India.</h2>
+    <div class="tabs" role="tablist" aria-label="Coverage view" id="coverage-tabs">
+      {views.map((v, i) => (
+        <button type="button" role="tab" id={`tab-${v.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} aria-controls={`cov-${v.key} card-${v.key}`}>{v.tab}</button>
+      ))}
+    </div>
+    <div class="texts">
+      {views.map((v, i) => <p class="muted" role="tabpanel" id={`cov-${v.key}`} aria-labelledby={`tab-${v.key}`} hidden={i !== 0}>{v.text}</p>)}
+    </div>
+  </div>
+  <div class="card">
+    {views.map((v, i) => (
+      <div class="view" id={`card-${v.key}`} role="region" aria-labelledby={`tab-${v.key}`} hidden={i !== 0}>
+        <div class="reach">
+          <span class="eyebrow">{v.reachNote}</span>
+          <strong class="display">{v.reach}</strong>
+        </div>
+        <ul class="places" aria-label="Areas covered">
+          {v.places.map((p) => <li>{p}</li>)}
+        </ul>
+        <dl>
+          {v.rows.map(([k, val]) => <div><dt>{k}</dt><dd>{val}</dd></div>)}
+        </dl>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .coverage { padding-block: var(--space); display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 64px; align-items: center; }
+  .left { display: flex; flex-direction: column; gap: 24px; }
+  h2 { font-size: clamp(32px, 4vw, 56px); line-height: 1.04; }
+  .texts { min-height: 112px; }
+  .card { position: relative; background: var(--panel); border-top: 3px solid var(--red-hi); }
+  .view { display: flex; flex-direction: column; padding: 40px; }
+  .view[hidden] { display: none; }
+  .reach { display: flex; flex-direction: column; gap: 10px; padding-bottom: 28px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red-hi); }
+  .reach strong { font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: var(--text); }
+  .places { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 0 32px; margin: 0; list-style: none; }
+  .places li { padding: 9px 16px; font-size: 15px; font-weight: 500; border: 1px solid var(--line); background: var(--panel-2); }
+  dl { margin: 0; }
+  dl > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--line-soft); }
+  dt { font-size: 14px; color: var(--text-4); }
+  dd { margin: 0; font-size: 16px; line-height: 1.5; color: var(--text); }
+  @media (max-width: 1040px) { .coverage { grid-template-columns: minmax(0, 1fr); gap: 40px; } .texts { min-height: 0; } }
+  @media (max-width: 560px) { .view { padding: 28px 22px; } dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+</style>
+
+<script>
+  import { initTabs } from '../../scripts/tabs';
+  initTabs(document.getElementById('coverage-tabs')!);
+</script>

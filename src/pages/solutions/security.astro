@@ -1,0 +1,137 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Photo from '../../components/Photo.astro';
+import Facility from '../../components/security/Facility.astro';
+import { routes } from '../../data/site';
+import guard from '../../assets/img/entrance-guard.webp';
+import floor from '../../assets/img/warehouse-floor.webp';
+import check from '../../assets/img/entrance-check.webp';
+import trace from '../../assets/img/track-trace.webp';
+import gate from '../../assets/img/vehicle-gate.webp';
+
+const gaps = [
+  { pain: 'Weak IT networks and footage lost during incidents', pillar: 'Integrated Surveillance & Security', id: 'surveillance' },
+  { pain: 'Unmanaged worker movement and slow shift changes', pillar: 'Entrance Automation & Perimeter', id: 'entrance' },
+  { pain: 'Inventory pilferage at loading docks', pillar: 'Parcel & Inventory Track & Trace', id: 'track-trace' },
+  { pain: 'Manual, chaotic gate movement for vehicles', pillar: 'Vehicle Access Management', id: 'vehicle-access' },
+];
+const pillars = [
+  { id: 'surveillance', img: floor, alt: 'Warehouse with rows of pallet racking, workers and a forklift', title: 'Integrated Surveillance & Security', body: 'End-to-end wired, wireless, standalone and multi-site CCTV, storage and IT network architecture, connecting perimeter gates, shop floors and remote plants into a unified Central Monitoring Station.', items: ['Wired, wireless & multi-site CCTV', 'IT network backbones built for video', 'Central Monitoring Station across sites'] },
+  { id: 'entrance', img: check, alt: 'Worker using the fingerprint reader on a glass access gate', title: 'Entrance Automation & Perimeter', body: 'Biometric access controllers, tripod turnstiles, flap barriers, door-frame metal detectors and X-ray baggage scanners for fast shift changes and accurate audit trails, with fence intrusion alarms linked to camera presets.', items: ['Full- & half-height turnstiles, flap barriers', 'DFMD / HHMD metal detection, X-ray scanners', 'Perimeter alarms with PTZ camera presets'] },
+  { id: 'track-trace', img: trace, alt: 'Workers scanning and loading cartons onto a truck at a loading dock', title: 'Parcel & Inventory Track & Trace', body: 'Barcode scanners integrated directly with CCTV video across sorting and loading bays: instant video proof by parcel ID for quick claim resolution and pilferage prevention.', items: ['Scanner-to-video integration', 'Search footage by parcel ID', 'Theft & pilferage control for warehouses'] },
+  { id: 'vehicle-access', img: gate, alt: 'Guard checking a truck at a factory gate with a boom barrier', title: 'Vehicle Access Management', body: 'Automated boom barriers, ANPR and tag recognition scanners, with whitelist and blacklist gate control.', items: ['Boom barriers, bollards & tyre killers', 'ANPR / tag recognition', 'Vehicle movement control'] },
+];
+const chain = [
+  { title: 'IP camera + SD', body: 'Records locally if the link drops' },
+  { title: 'PoE switch', body: 'Powers and connects each zone' },
+  { title: 'Ring core', body: 'Self-healing, primary + backup' },
+  { title: 'Failover NVR', body: 'RAID, hot/cold tiers, on-prem' },
+  { title: 'Central Monitoring', body: 'Every site on one screen' },
+];
+const resilience = [
+  { t: 'Redundant network', d: 'Self-healing ring loops, dual-path routing and primary/backup core switches prevent single-point outages.' },
+  { t: 'On-prem storage', d: 'Tiered hot/cold storage, RAID-configured disks, failover NVRs and edge SD buffering for zero-gap recording.' },
+  { t: 'No blind spots', d: 'Survey-led camera geometry, UPS/generator backup and automated health diagnostics.' },
+];
+const caps = ['CCTV systems', 'Integrated surveillance', 'IT network backbones for CCTV', 'Track & trace', 'People management', 'Vehicle management & movement control', 'Perimeter security', 'Entrance automation', 'Flap barriers', 'Boom barriers', 'Bollards & tyre killers', 'DFMD / HHMD metal detectors', 'Full- & half-height turnstiles', 'Theft & pilferage control'];
+---
+<Base title="Industrial security in Mumbai & Pune | Intsys Technologies" description="CCTV surveillance, IT networks and entrance automation for manufacturing, warehousing, logistics and enterprise sites in Mumbai and Pune.">
+  <section class="hero" data-hero>
+    <div class="hero-bg" data-hero-bg aria-hidden="true"><Photo src={guard} alt="" eager /></div>
+    <div class="wrap hero-fg" data-hero-fg>
+      <h1>Security for industry in Mumbai and Pune.</h1>
+      <p>We engineer, integrate and maintain CCTV surveillance, IT networks and entrance automation for manufacturing, warehousing, logistics and enterprise sites.</p>
+      <div class="actions"><a href={routes.contact} class="btn">Book a site survey</a><a class="link" href="#pillars">What we install →</a></div>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <h2 class="gaps-h" data-reveal>Four problems we see in almost every plant, and how we fix them.</h2>
+    <ul class="gaps">
+      {gaps.map((g) => (
+        <li data-reveal><span class="pain">{g.pain}</span><i data-grow-x aria-hidden="true"></i><a class="display" href={`#${g.id}`}>{g.pillar}</a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="pillars" class="pillars">
+    {pillars.map((p, i) => (
+      <div class:list={['bleed', { flip: i % 2 }]} id={p.id}>
+        <div class="frame" data-wipe><Photo src={p.img} alt={p.alt} sizes="(max-width: 860px) 100vw, 60vw" data-drift /></div>
+        <div class="copy" data-reveal>
+          <h3>{p.title}</h3>
+          <p class="muted">{p.body}</p>
+          <ul class="rules">{p.items.map((it) => <li>{it}</li>)}</ul>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <Facility />
+
+  <section class="wrap sec">
+    <div class="split-head" data-reveal>
+      <h2>Secure by design.<br />Resilient by architecture.</h2>
+      <p class="muted">Cameras are only as reliable as the network, storage and power behind them. This is the path every frame takes.</p>
+    </div>
+    <ol class="chain" data-reveal>
+      {chain.map((c) => <li><strong class="display">{c.title}</strong><span>{c.body}</span></li>)}
+    </ol>
+    <div class="three">
+      {resilience.map((r) => <div data-reveal><h3>{r.t}</h3><p>{r.d}</p></div>)}
+    </div>
+  </section>
+
+  <section class="wrap sec sec-last caps">
+    <div data-reveal>
+      <h2>Everything we install and maintain.</h2>
+      <p class="muted">Engagement in three steps: site survey & risk assessment, resilient architecture & BoM, compliant execution & SLA handover.</p>
+    </div>
+    <ul class="rules" data-reveal>{caps.map((c) => <li>{c}</li>)}</ul>
+  </section>
+
+  <CtaBand heading="Book a site survey in Mumbai or Pune." label="Get in touch" href={routes.contact} />
+</Base>
+
+<style>
+  .hero-fg h1 { max-width: 1000px; }
+  .gaps-h { max-width: 900px; margin-bottom: 56px; }
+  .gaps { border-top: 1px solid var(--line); }
+  .gaps li { display: grid; grid-template-columns: 1fr 72px 1fr; gap: 24px 48px; align-items: center; padding: 32px 0; border-bottom: 1px solid var(--line); }
+  .pain { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.4; color: var(--text-4); }
+  .gaps i { height: 2px; background: var(--red); }
+  .gaps a { font-size: clamp(21px, 1.8vw, 26px); line-height: 1.2; color: var(--text); }
+  .gaps a:hover { color: #fff; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  .pillars { padding: clamp(64px, 8.4vw, 120px) 0 0; }
+  .copy h3 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.05; }
+  .copy .muted { line-height: 1.7; }
+
+  /* Equal boxes joined by a moving dashed line */
+  .chain { display: grid; grid-template-columns: repeat(5, 1fr); gap: 36px; padding: 40px 0; border-block: 1px solid var(--line); }
+  .chain li { position: relative; border: 1px solid rgba(255, 255, 255, 0.22); padding: 18px; }
+  .chain li:not(:last-child)::after { content: ''; position: absolute; left: calc(100% + 1px); top: 50%; width: 36px; height: 2px; background: repeating-linear-gradient(90deg, var(--red-hi) 0 10px, transparent 10px 18px) 0 0 / 18px 2px; animation: flow 0.7s linear infinite; }
+  .chain strong { display: block; font-size: 18px; line-height: 1.25; margin-bottom: 6px; }
+  .chain span { display: block; font-size: 14px; color: var(--text-3); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; margin-top: 48px; }
+  .three h3 { font-size: 21px; margin-bottom: 10px; }
+  .three p { font-size: 16px; line-height: 1.65; color: var(--text-3); }
+
+  .caps { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px 56px; }
+  .caps h2 { font-size: clamp(32px, 4vw, 56px); line-height: 1.04; margin-bottom: 24px; }
+  .caps ul { columns: 2; column-gap: 48px; }
+  .caps li { break-inside: avoid; font-size: 17px; }
+
+  @keyframes flow-down { to { background-position: 0 18px; } }
+  @media (max-width: 1040px) {
+    .chain { grid-template-columns: 1fr; gap: 32px; }
+    .chain li:not(:last-child)::after { left: 28px; top: calc(100% + 1px); width: 2px; height: 32px; background: repeating-linear-gradient(180deg, var(--red-hi) 0 10px, transparent 10px 18px) 0 0 / 2px 18px; animation-name: flow-down; }
+  }
+  @media (max-width: 860px) {
+    .gaps-h { margin-bottom: 36px; }
+    .gaps li { grid-template-columns: 1fr; gap: 14px; padding: 26px 0; }
+    .gaps i { width: 56px; }
+    .three, .caps { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) { .caps ul { columns: 1; } }
+</style>

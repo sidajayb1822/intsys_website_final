@@ -1,0 +1,83 @@
+---
+import Photo from '../Photo.astro';
+import cutaway from '../../assets/img/facility-cutaway.webp';
+const layers = { all: 'All', s: 'Sensors', n: 'Network', c: 'Control' } as const;
+const surv = 'Integrated Surveillance & Security', track = 'Parcel & Inventory Track & Trace';
+const spots = [
+  { x: 67.6, y: 10.5, k: 's', title: 'Survey-led ceiling cameras', pillar: surv, body: 'Camera angles come from a site survey, so racks, aisles and floors are covered without blind spots.' },
+  { x: 52, y: 41, k: 'n', title: 'Ring network backbone', pillar: surv, body: 'Self-healing ring loops and dual-path routing: cut one run and traffic reroutes, so no zone goes dark.' },
+  { x: 87, y: 34, k: 'c', title: 'Local control station', pillar: surv, body: 'Failover NVRs and RAID-configured, tiered hot/cold storage record on-prem and feed the Central Monitoring Station.' },
+  { x: 71.5, y: 32, k: 's', title: 'Edge cameras with SD buffering', pillar: surv, body: 'Onboard SD buffering keeps cameras recording through any network blip, for zero-gap footage.' },
+  { x: 69, y: 80, k: 's', title: 'Barcode-linked sorting bays', pillar: track, body: 'Barcode scans are tied to CCTV video, so any parcel ID pulls up its video proof.' },
+  { x: 23, y: 58, k: 's', title: 'Inventory aisles', pillar: track, body: 'Aisles and racking are covered to curb pilferage and make stock movement accountable.' },
+  { x: 4.5, y: 66, k: 'c', title: 'Power continuity', pillar: surv, body: 'UPS and generator backup keep cameras, switches and recorders running through power cuts.' },
+  { x: 6, y: 90, k: 'n', title: 'Dock & vehicle gate', pillar: 'Vehicle Access Management', body: 'Boom barriers with ANPR / tag recognition and whitelist/blacklist control at every vehicle gate.' },
+] as const;
+---
+<section class="wrap sec" id="facility">
+  <div class="split-head" data-reveal>
+    <h2>Inside a secured facility.</h2>
+    <div class="tabs" role="group" aria-label="Filter by layer">
+      {Object.entries(layers).map(([k, label]) => <button type="button" data-layer={k} aria-pressed={k === 'all' ? 'true' : 'false'}>{label}</button>)}
+    </div>
+  </div>
+  <div class="grid">
+    <div class="scene">
+      <Photo src={cutaway} alt="Cut-away illustration of a warehouse with cameras, cable trays, conveyors and a server room" sizes="(max-width: 1040px) 100vw, 70vw" />
+      {spots.map((s, i) => (
+        <button type="button" class="spot" data-k={s.k} aria-label={s.title} aria-pressed={i === 0 ? 'true' : 'false'} style={`left:${s.x}%;top:${s.y}%`}>{i + 1}</button>
+      ))}
+    </div>
+    <div class="info" aria-live="polite">
+      {spots.map((s, i) => (
+        <div hidden={i !== 0} data-info>
+          <small>{i + 1} of {spots.length} · {layers[s.k]}</small>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+          <small>Part of {s.pillar}</small>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .split-head { margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+  .scene { position: relative; }
+  .scene :global(img) { width: 100%; height: auto; filter: saturate(0.7) brightness(0.78); }
+  .spot { position: absolute; width: 44px; height: 44px; translate: -50% -50%; padding: 0; border-radius: 50%; border: 2px solid var(--red-hi); background: rgba(12, 14, 17, 0.8); color: #fff; font-weight: 600; font-size: 15px; transition: scale 0.2s, opacity 0.3s, background 0.2s; }
+  .spot:hover { scale: 1.12; }
+  .spot[aria-pressed='true'] { background: var(--red); border-color: #fff; z-index: 1; }
+  .spot.dim { opacity: 0.2; }
+  .info { border-top: 2px solid var(--red); padding-top: 24px; }
+  .info > div { display: flex; flex-direction: column; gap: 16px; }
+  h3 { font-size: 28px; line-height: 1.12; }
+  p { font-size: 16px; line-height: 1.7; color: var(--text-3); }
+  small { font-size: 14px; color: var(--text-4); }
+  @media (max-width: 1040px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } .info { min-height: 270px; } }
+  @media (max-width: 560px) { .spot { width: 34px; height: 34px; font-size: 13px; } }
+</style>
+
+<script>
+  const root = document.getElementById('facility')!;
+  const spots = [...root.querySelectorAll<HTMLButtonElement>('.spot')];
+  const infos = [...root.querySelectorAll<HTMLElement>('[data-info]')];
+  const filters = [...root.querySelectorAll<HTMLButtonElement>('[data-layer]')];
+  const show = (i: number) => {
+    spots.forEach((s, n) => s.setAttribute('aria-pressed', String(n === i)));
+    infos.forEach((d, n) => { d.hidden = n !== i; });
+  };
+  const setLayer = (layer: string) => {
+    filters.forEach((f) => f.setAttribute('aria-pressed', String(f.dataset.layer === layer)));
+    const fits = (s: HTMLElement) => layer === 'all' || s.dataset.k === layer;
+    spots.forEach((s) => s.classList.toggle('dim', !fits(s)));
+    // Keep the open description inside the chosen layer.
+    if (!spots.some((s) => fits(s) && s.getAttribute('aria-pressed') === 'true')) show(spots.findIndex(fits));
+  };
+  spots.forEach((s, i) => s.addEventListener('click', () => {
+    if (s.classList.contains('dim')) setLayer('all');
+    show(i);
+  }));
+  filters.forEach((f) => f.addEventListener('click', () => setLayer(f.dataset.layer!)));
+</script>

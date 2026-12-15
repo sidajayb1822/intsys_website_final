@@ -1,0 +1,109 @@
+---
+import { routes } from '../data/site';
+interface Props { cta?: { label: string; href: string } }
+const { cta = { label: 'Book a site survey', href: routes.contact } } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (href: string) => (path === href ? 'page' : undefined);
+const inSolutions = path.startsWith('/solutions/');
+const solutions = [
+  { href: routes.security, label: 'Security', sub: 'Mumbai & Pune' },
+  { href: routes.weighing, label: 'Weighing with SCAIME', sub: 'Across India' },
+];
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href={routes.home} class="logo" aria-label="Intsys Technologies home"><img src="/intsys-logo.svg" alt="Intsys Technologies Pvt Ltd" width="153" height="60" /></a>
+    <button type="button" class="toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
+    <div class="menu-panel" id="site-nav">
+      <nav aria-label="Primary">
+        <a class="nl" href={routes.home} aria-current={current(routes.home)}>Home</a>
+        <a class="nl" href={routes.about} aria-current={current(routes.about)}>About</a>
+        <div class="dd">
+          <button type="button" class:list={['nl', { on: inSolutions }]} aria-expanded="false" aria-controls="solutions-menu">Solutions
+            <svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          <div class="dd-menu" id="solutions-menu"><div>
+            {solutions.map((s) => (
+              <a href={s.href} aria-current={current(s.href)}><strong>{s.label}</strong><span>{s.sub}</span></a>
+            ))}
+          </div></div>
+        </div>
+        <a class="nl" href={routes.cases} aria-current={current(routes.cases)}>Case Studies</a>
+      </nav>
+      <a href={cta.href} class="btn sm">{cta.label}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(12, 14, 17, 0.9); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+  /* Blur sits on a pseudo-element so the full-screen mobile menu is not trapped inside the header. */
+  .site-header::before { content: ''; position: absolute; inset: 0; z-index: -1; backdrop-filter: blur(12px); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--header); }
+  .logo img { height: 60px; width: auto; }
+  @media (max-width: 860px) { .logo img { height: 50px; } }
+  .menu-panel { display: contents; }
+  nav { display: flex; gap: 32px; align-items: center; font-size: 15px; }
+  .nl { color: #b9c0ca; padding: 10px 0; }
+  button.nl { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; }
+  .nl:hover, .nl[aria-current], .nl.on { color: #fff; }
+  .dd { position: relative; }
+  .dd-menu { position: absolute; top: 100%; left: -20px; padding-top: 14px; visibility: hidden; opacity: 0; transition: opacity 0.15s, visibility 0.15s; }
+  .dd:hover .dd-menu, .dd.open .dd-menu { visibility: visible; opacity: 1; }
+  .dd-menu > div { min-width: 300px; background: var(--panel); border: 1px solid var(--line-soft); }
+  .dd-menu a { display: block; padding: 16px 18px; color: var(--text); }
+  .dd-menu a + a { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .dd-menu a:hover, .dd-menu a[aria-current] { background: var(--panel-2); }
+  .dd-menu strong { display: block; font-weight: 600; }
+  .dd-menu span { display: block; font-size: 13px; color: var(--text-3); margin-top: 2px; }
+  .toggle { display: none; }
+
+  @media (max-width: 960px) {
+    .toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; width: 44px; height: 44px; margin-right: -10px; padding: 0; background: none; border: 0; }
+    .toggle span { width: 24px; height: 2px; background: #fff; transition: transform 0.25s; }
+    .toggle[aria-expanded='true'] span:first-child { transform: translateY(5px) rotate(45deg); }
+    .toggle[aria-expanded='true'] span:last-child { transform: translateY(-5px) rotate(-45deg); }
+    .menu-panel { display: none; position: fixed; inset: calc(var(--header) + 1px) 0 0; height: calc(100dvh - var(--header) - 1px); overflow-y: auto; overscroll-behavior: contain; background: var(--bg); padding: 16px var(--gutter) 32px; flex-direction: column; gap: 32px; }
+    .menu-panel.open { display: flex; }
+    nav { flex-direction: column; align-items: stretch; gap: 0; }
+    nav > .nl { font-family: var(--display); font-stretch: 112%; font-weight: 600; font-size: 26px; padding: 16px 0; border-bottom: 1px solid var(--line-soft); }
+    .dd { border-bottom: 1px solid var(--line-soft); padding: 16px 0; }
+    button.nl { font-size: 14px; padding: 0 0 4px; color: var(--text-4); pointer-events: none; }
+    button.nl svg { display: none; }
+    .dd-menu { position: static; visibility: visible; opacity: 1; padding: 0; }
+    .dd-menu > div { min-width: 0; background: none; border: 0; }
+    .dd-menu a, .dd-menu a[aria-current] { padding: 10px 0; background: none; }
+    .dd-menu a + a { border: 0; }
+    .dd-menu strong { font-family: var(--display); font-stretch: 112%; font-size: 22px; }
+    .btn { height: 56px; font-size: 16px; }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.toggle')!;
+  const panel = document.getElementById('site-nav')!;
+  const dd = document.querySelector<HTMLElement>('.dd')!;
+  const ddBtn = dd.querySelector('button')!;
+
+  const setMenu = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.classList.toggle('open', open);
+    document.documentElement.style.overflow = open ? 'clip' : '';
+    document.dispatchEvent(new CustomEvent('menu', { detail: open }));
+  };
+  const setDd = (open: boolean) => {
+    dd.classList.toggle('open', open);
+    ddBtn.setAttribute('aria-expanded', String(open));
+  };
+
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  ddBtn.addEventListener('click', () => setDd(!dd.classList.contains('open')));
+  document.addEventListener('click', (e) => { if (!dd.contains(e.target as Node)) setDd(false); });
+  dd.addEventListener('focusout', (e) => { if (!dd.contains(e.relatedTarget as Node)) setDd(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (dd.classList.contains('open')) { setDd(false); ddBtn.focus(); }
+    if (panel.classList.contains('open')) { setMenu(false); toggle.focus(); }
+  });
+  matchMedia('(min-width: 961px)').addEventListener('change', () => setMenu(false));
+</script>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { routes } from '../data/site';
+---
+<Base title="Page not found | Intsys Technologies" description="This page could not be found.">
+  <section class="wrap sec sec-last">
+    <h1>This page isn't here.</h1>
+    <p class="muted" style="margin:24px 0 32px">It may have moved when the site was rebuilt.</p>
+    <a class="btn" href={routes.home}>Go to the home page</a>
+  </section>
+</Base>

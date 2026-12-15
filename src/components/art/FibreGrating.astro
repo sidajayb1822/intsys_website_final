@@ -1,0 +1,18 @@
+---
+// Line drawing of a fibre Bragg grating: light in, one wavelength reflected.
+const bars = Array.from({ length: 11 }, (_, i) => 190 + i * 10);
+---
+<svg viewBox="0 0 480 360" role="img" aria-label="Line drawing of a fibre Bragg grating reflecting one wavelength" class="art">
+  <path d="M30 92H450M30 148H450" />
+  <path d="M30 112H450M30 128H450" class="thin" />
+  <ellipse cx="30" cy="120" rx="10" ry="28" /><ellipse cx="450" cy="120" rx="10" ry="28" />
+  <path d="M60 300H430M60 300V196M330 60h80M396 49l16 11-16 11" class="thin" />
+  {bars.map((x) => <path d={`M${x} 106V134`} class="hot" />)}
+  <path d="M60 298H208C230 298 234 208 245 208S260 298 282 298H430" class="hot" />
+  <path d="M150 60H70M84 49L68 60l16 11" class="hot" />
+</svg>
+<style>
+  .art { width: 100%; height: auto; fill: none; stroke: #aeb6c1; stroke-width: 2; }
+  .thin { stroke: #5c6470; stroke-width: 1.5; }
+  .hot { stroke: var(--red-hi); stroke-width: 2.5; }
+</style>

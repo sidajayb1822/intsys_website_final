@@ -1,0 +1,175 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import { routes } from '../data/site';
+import { cases as all, filters, photoFor } from '../data/cases';
+
+const cases = all.map((c) => ({ ...c, img: photoFor(c.slug) }));
+---
+<Base title="Case studies | Intsys Technologies" description="Surveillance, entrance automation and track & trace deployments in chemicals, bearings, oil & gas, textiles, automotive and logistics.">
+  <section class="wrap top" data-hero>
+    <h1 data-hero-fg>Deployments that run for years, not weeks.</h1>
+    <p data-hero-fg>Chemicals, bearings, oil & gas, textiles, automotive and logistics. Client names are withheld.</p>
+  </section>
+
+  <section class="ledger" id="cases">
+    <div class="bar"><div class="wrap">
+      <div class="tabs" role="group" aria-label="Filter case studies">
+        {filters.map((f, i) => <button type="button" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>)}
+      </div>
+      <div class="count" id="case-count" role="status">{cases.length} deployments</div>
+    </div></div>
+
+    <div class="wrap">
+      <div class="cols" aria-hidden="true"><span>Sector</span><span>Deployment</span><span>Scale</span></div>
+      <ol class="rows">
+        {cases.map((c, i) => (
+          <li data-kind={c.kind} class:list={{ open: i === 0 }}>
+            <h2>
+              <button type="button" class="row" aria-expanded="true" aria-controls={`case-${c.slug}`} id={`row-${c.slug}`}>
+                <span class="sector">{c.sector}</span>
+                <span class="title">{c.title}</span>
+                <span class="scale"><b class="display">{c.stats[0].value}</b> {c.stats[0].label}</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button>
+            </h2>
+            <div class="panel" id={`case-${c.slug}`} role="region" aria-labelledby={`row-${c.slug}`}>
+              <div class="inner">
+                <div class:list={['dossier', { plain: !c.img }]}>
+                  <div class="facts">
+                    <div class="nums">
+                      {c.stats.map((s) => <div><b class="display">{s.value}</b><span>{s.label}</span></div>)}
+                    </div>
+                    <div>
+                      <h3>What we built</h3>
+                      <ul class="rules">{c.built.map((b) => <li>{b}</li>)}</ul>
+                    </div>
+                    {c.result && <p class="result"><span>Result</span>{c.result}</p>}
+                  </div>
+                  {c.img && (
+                    <figure>
+                      <div class="pic"><Photo src={c.img} alt={c.alt} eager={i === 0} sizes="(max-width: 860px) 100vw, 40vw" /></div>
+                      {!c.realPhoto && <figcaption>Illustrative image</figcaption>}
+                    </figure>
+                  )}
+                </div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand heading="Planning something similar in Mumbai or Pune?" label="Book a site survey" href={routes.contact} />
+</Base>
+
+<style>
+  .top { padding-top: clamp(88px, 11vw, 160px); padding-bottom: clamp(48px, 5.5vw, 80px); display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: flex-end; justify-content: space-between; }
+  .top h1 { flex: 1 1 min(640px, 100%); text-wrap: wrap; }
+  .top p { flex: 0 1 330px; font-size: 18px; line-height: 1.6; color: var(--text-3); }
+
+  .ledger { padding-bottom: var(--space); }
+  .bar { position: sticky; top: var(--header); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 32px; }
+  .tabs { padding-top: 16px; gap: 0 32px; border-bottom: 0; }
+  .count { padding-bottom: 14px; font-size: 15px; color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* One grid for the column heads and every row, so the columns line up. */
+  .cols, .row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 1fr) 24px; gap: 32px; align-items: baseline; }
+  .cols { padding: 28px 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-4); }
+  .rows { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+  .rows > li { position: relative; border-top: 1px solid var(--line); }
+  .rows > li[hidden] { display: none; }
+  .rows > li::before { content: ''; position: absolute; left: calc(var(--gutter) * -1); top: -1px; width: 3px; height: 0; background: var(--red-hi); transition: height 0.45s ease; }
+  .rows > li.open::before { height: calc(100% + 1px); }
+  h2 { margin: 0; font: inherit; }
+  .row { width: 100%; padding: 26px 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+  .row:hover .title { color: #fff; }
+  .sector { font-size: 15px; color: var(--text-3); }
+  .title { font-size: clamp(19px, 1.6vw, 24px); font-weight: 600; line-height: 1.25; color: var(--text); transition: color 0.2s; }
+  .scale { font-size: 15px; color: var(--text-3); }
+  .scale b { margin-right: 4px; font-size: clamp(22px, 2vw, 30px); letter-spacing: -0.02em; color: var(--text); }
+  .open .scale b { color: var(--red-hi); }
+  .plus { position: relative; align-self: center; width: 18px; height: 18px; }
+  .plus::before, .plus::after { content: ''; position: absolute; left: 0; top: 8px; width: 18px; height: 2px; background: var(--text-2); transition: transform 0.3s; }
+  .plus::after { transform: rotate(90deg); }
+  .open .plus::after { transform: rotate(0deg); }
+
+  /* Panels open and close by animating the grid row from 0 to its full height. */
+  .panel { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.45s ease; }
+  .rows > li:not(.open) .panel { grid-template-rows: 0fr; }
+  .inner { min-height: 0; overflow: hidden; }
+  .rows > li:not(.open) .inner { visibility: hidden; transition: visibility 0s 0.45s; }
+  .dossier { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; margin-bottom: 32px; padding: 40px; background: var(--panel); }
+  .dossier.plain { grid-template-columns: minmax(0, 1fr); }
+  .facts { display: flex; flex-direction: column; gap: 32px; }
+  .nums { display: flex; flex-wrap: wrap; gap: 20px 48px; }
+  .nums b { display: block; font-size: clamp(36px, 3.4vw, 52px); line-height: 1; letter-spacing: -0.03em; color: var(--text); }
+  .nums span { display: block; margin-top: 8px; font-size: 15px; color: var(--text-3); }
+  h3 { margin-bottom: 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-4); }
+  .result { padding-left: 18px; border-left: 3px solid var(--red-hi); font-size: 17px; line-height: 1.55; color: var(--text); }
+  .result span { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-4); }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .pic { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--slot); }
+  .pic :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  figcaption { font-size: 13px; color: var(--text-4); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel, .rows > li::before, .plus::before, .plus::after { transition: none; }
+  }
+  @media (max-width: 860px) {
+    .tabs { gap: 0 22px; }
+    .count { display: none; }
+    .cols { display: none; }
+    .row { grid-template-columns: minmax(0, 1fr) 20px; grid-template-areas: 'sector plus' 'title plus' 'scale plus'; gap: 6px 16px; padding: 22px 0; }
+    .sector { grid-area: sector; font-size: 14px; }
+    .title { grid-area: title; font-size: 19px; }
+    .scale { grid-area: scale; margin-top: 4px; }
+    .plus { grid-area: plus; }
+    .dossier { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-inline: calc(var(--gutter) * -1); padding: 28px var(--gutter); }
+    figure { order: -1; }
+    .pic { aspect-ratio: 16 / 9; }
+    .nums b { font-size: 34px; }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('cases')!;
+  const rows = [...root.querySelectorAll<HTMLLIElement>('.rows > li')];
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const count = document.getElementById('case-count')!;
+  const bar = root.querySelector<HTMLElement>('.bar')!;
+
+  // Every panel is open in the HTML, so the page still reads in full without JavaScript.
+  const setOpen = (li: HTMLLIElement, on: boolean) => {
+    li.classList.toggle('open', on);
+    li.querySelector('.row')!.setAttribute('aria-expanded', String(on));
+  };
+  rows.forEach((li, i) => setOpen(li, i === 0));
+
+  rows.forEach((li) => li.querySelector('.row')!.addEventListener('click', () => {
+    const on = !li.classList.contains('open');
+    rows.forEach((r) => setOpen(r, r === li && on));
+    if (!on) return;
+    // After the previous panel folds shut, bring the opened row to just below the filter bar.
+    setTimeout(() => {
+      const top = li.getBoundingClientRect().top;
+      const limit = bar.getBoundingClientRect().bottom;
+      if (top < limit || top > innerHeight * 0.6) window.scrollTo({ top: scrollY + top - limit - 8, behavior: 'smooth' });
+    }, 480);
+  }));
+
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter!;
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    rows.forEach((li) => { li.hidden = f !== 'all' && li.dataset.kind !== f; });
+    const shown = rows.filter((li) => !li.hidden);
+    rows.forEach((li) => setOpen(li, li === shown[0]));
+    count.textContent = `${shown.length} deployment${shown.length === 1 ? '' : 's'}`;
+    const y = root.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(bar).top);
+    if (scrollY > y) window.scrollTo({ top: y, behavior: 'instant' });
+    document.dispatchEvent(new Event('layout'));
+  }));
+</script>

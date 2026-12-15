@@ -1,0 +1,189 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import { routes } from '../data/site';
+import { cases as all, filters, photoFor } from '../data/cases';
+
+const cases = all.map((c) => ({ ...c, img: photoFor(c.slug) }));
+---
+<Base title="Case studies | Intsys Technologies" description="Surveillance, entrance automation and track & trace deployments in chemicals, bearings, oil & gas, textiles, automotive and logistics.">
+  <section class="wrap top" data-hero>
+    <h1 data-hero-fg>Deployments that run for years, not weeks.</h1>
+    <p data-hero-fg>Chemicals, bearings, oil & gas, textiles, automotive and logistics. Client names are withheld.</p>
+  </section>
+
+  <section class="list" id="cases">
+    <div class="bar"><div class="wrap">
+      <div class="tabs" role="group" aria-label="Filter case studies">
+        {filters.map((f, i) => <button type="button" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>)}
+      </div>
+      <div class="count" id="case-pos" aria-hidden="true"></div>
+    </div></div>
+    <p class="sr" role="status" id="case-count"></p>
+    <div class="stack">
+      {cases.map((c, i) => (
+        <article data-kind={c.kind}>
+          <div class:list={['card', { plain: !c.img }]}>
+            {c.img && <div class="photo"><Photo src={c.img} alt={c.alt} eager={i === 0} sizes="(max-width: 860px) 100vw, 62vw" />{!c.realPhoto && <span class="note">Illustrative image</span>}</div>}
+            <div class="copy">
+              <header>
+                <div class="sector">{c.sector}</div>
+                <h2>{c.title}</h2>
+              </header>
+              <div class="nums">
+                {c.stats.map((s) => <div><b class="display">{s.value}</b><span>{s.label}</span></div>)}
+              </div>
+              <div class="detail">
+                <ul class="rules">{c.built.map((b) => <li>{b}</li>)}</ul>
+                {c.result && <p class="result">{c.result}</p>}
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand heading="Planning something similar in Mumbai or Pune?" label="Book a site survey" href={routes.contact} />
+</Base>
+
+<style>
+  .top { padding-top: clamp(88px, 11vw, 160px); padding-bottom: clamp(48px, 5.5vw, 80px); display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: flex-end; justify-content: space-between; }
+  .top h1 { flex: 1 1 min(640px, 100%); text-wrap: wrap; }
+  .top p { flex: 0 1 330px; font-size: 18px; line-height: 1.6; color: var(--text-3); }
+  .bar { position: sticky; top: var(--header); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; justify-content: space-between; gap: 32px; }
+  .tabs { padding-top: 16px; gap: 0 32px; border-bottom: 0; }
+  .count { align-self: center; padding-top: 5px; font-size: 15px; color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* --in runs 0 to 1 while a card arrives, --out 0 to 1 while the next one covers it (set by the script below).
+     Their defaults are the finished state, so without motion or JavaScript this is a plain list. */
+  article { --in: 1; --out: 0; }
+  article + article { border-top: 1px solid var(--line); }
+  .card { position: relative; display: flex; background: var(--panel); overflow: hidden; }
+  .photo { position: absolute; inset: 0 0 0 38%; overflow: hidden; }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.4 - 0.4 * var(--in))); }
+  .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--panel) 0, rgba(20, 23, 28, 0.72) 22%, rgba(20, 23, 28, 0) 52%); }
+  .note { position: absolute; right: 20px; bottom: 20px; z-index: 1; padding: 5px 10px; font-size: 13px; line-height: 1.4; color: var(--text); background: rgba(12, 14, 17, 0.78); }
+  .copy { position: relative; width: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: clamp(24px, 4.5vh, 64px) var(--edge); --edge: calc(max(0px, (100% - 1320px) / 2) + var(--gutter)); }
+  .copy > * { max-width: min(500px, 42vw); }
+  .sector { font-size: 16px; color: var(--text-2); }
+  h2 { margin-top: 12px; font-size: clamp(27px, 2.8vw, 40px); line-height: 1.1; }
+  .copy > .nums { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 32px; max-width: 760px; transform: scale(calc(0.6 + 0.4 * var(--in))); transform-origin: 0 100%; }
+  .nums > div { display: flex; align-items: baseline; gap: 12px; }
+  .nums > div:first-child { flex: 0 0 100%; display: block; }
+  .nums b { font-size: clamp(34px, 3.2vw, 48px); line-height: 1; letter-spacing: -0.03em; color: var(--red-hi); }
+  .nums > div:first-child b { display: block; font-size: clamp(76px, min(11vw, 17vh), 184px); line-height: 0.9; color: var(--text); white-space: nowrap; }
+  .nums span { font-size: 17px; color: var(--text-2); }
+  .nums > div:first-child span { display: block; margin-top: 12px; }
+  .result { padding-top: 16px; border-top: 1px solid var(--line-soft); font-size: 17px; line-height: 1.55; color: var(--text-2); }
+
+  /* Cards without a photo: title and details along the top, the number across the full width below. */
+  @media (min-width: 861px) {
+    .plain .copy { display: grid; grid-template-columns: 1fr minmax(0, 440px); grid-template-rows: auto 1fr; gap: 24px 64px; }
+    .plain .copy > header, .plain .copy > .detail { max-width: 560px; }
+    .plain .detail { grid-column: 2; grid-row: 1; }
+    .plain .copy > .nums { grid-column: 1 / -1; grid-row: 2; align-self: end; max-width: none; }
+    .plain h2 { font-size: clamp(28px, 3.2vw, 46px); }
+    .plain .nums > div:first-child b { font-size: min(19vw, 34vh, 290px); margin-left: -0.04em; }
+    .plain .nums > div:first-child { flex: 0 1 auto; }
+    .plain .nums { column-gap: 48px; }
+  }
+  .stacked .plain { border-top: 1px solid var(--line); }
+
+  .stacked { overflow: clip; }
+  .stacked article { position: sticky; top: var(--top, 144px); border-top: 0; }
+  .stacked .card { min-height: calc(100lvh - var(--base, 144px)); transform: scale(calc((0.6 + 0.4 * var(--in)) * (1 - 0.1 * var(--out)))); transform-origin: 50% 0; will-change: transform; }
+  .stacked .card::after { content: ''; position: absolute; inset: 0; background: var(--bg); opacity: calc(0.75 * var(--out)); pointer-events: none; }
+  /* Scroll distance each finished card holds still, so it can be read. */
+  .stacked article:not([hidden]) ~ article:not([hidden]) { margin-top: 45vh; }
+
+  /* Once the last card has landed it holds still for a moment too. */
+  .stacked::after { content: ''; display: block; height: 30vh; }
+
+  @media (min-width: 861px) and (max-height: 760px) {
+    .copy { gap: 16px; padding-block: 20px; }
+    .copy > header { max-width: 46vw; }
+    .sector { font-size: 14px; }
+    h2 { margin-top: 6px; font-size: 25px; }
+    .copy > .nums { gap: 6px 32px; }
+    .card:not(.plain) .nums > div:first-child b { font-size: clamp(56px, 13vh, 100px); }
+    .nums > div:first-child span { margin-top: 4px; }
+    .nums b { font-size: 32px; }
+    .rules > li { padding: 7px 0; font-size: 15px; }
+    .result { padding-top: 8px; font-size: 15px; }
+  }
+  @media (max-width: 860px) {
+    .tabs { flex: 1; min-width: 0; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; gap: 0 24px; }
+    .tabs button { flex: none; margin-bottom: 0; }
+    .count { display: none; }
+    .card { flex-direction: column; }
+    .photo { position: relative; inset: auto; flex: 1 0 auto; height: 26vh; min-height: 180px; }
+    .photo :global(img) { position: absolute; inset: 0; }
+    .note { right: var(--gutter); bottom: 12px; }
+    .photo::after { background: linear-gradient(0deg, var(--panel) 0, rgba(20, 23, 28, 0) 45%); }
+    .copy { flex: none; gap: 24px; padding: 8px var(--gutter) 32px; }
+    .copy > *, .copy > .nums { max-width: none; }
+    .plain .copy { flex: 1; padding-top: 32px; }
+    .plain .nums > div:first-child b { font-size: 21vw; }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('cases')!;
+  const stack = root.querySelector<HTMLElement>('.stack')!;
+  const bar = root.querySelector<HTMLElement>('.bar')!;
+  const pos = document.getElementById('case-pos')!;
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const items = [...root.querySelectorAll<HTMLElement>('article')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (n: number) => Math.min(1, Math.max(0, n));
+  const shown = () => items.filter((a) => !a.hidden);
+  const headerHeight = () => parseFloat(getComputedStyle(bar).top);
+  let base = 144;
+
+  // Reads live positions on every scroll, so filters and window resizes can never leave a card half-finished.
+  const update = () => {
+    const list = shown();
+    const vh = innerHeight;
+    const arrived = list.map((a) => clamp((vh - a.getBoundingClientRect().top) / (vh - base)));
+    if (!still.matches) list.forEach((a, i) => {
+      a.style.setProperty('--in', arrived[i].toFixed(4));
+      a.style.setProperty('--out', (arrived[i + 1] ?? 0).toFixed(4));
+    });
+    const current = Math.max(1, arrived.filter((p) => p > 0.5).length);
+    pos.textContent = `${current} / ${list.length}`;
+  };
+  const measure = () => {
+    stack.classList.toggle('stacked', !still.matches);
+    base = headerHeight() + bar.offsetHeight;
+    stack.style.setProperty('--base', `${base}px`);
+    // A card taller than the window sticks by its foot instead, so all of it can be read first.
+    const tops = items.map((a) => Math.min(base, innerHeight - a.offsetHeight));
+    items.forEach((a, i) => {
+      a.style.setProperty('--top', `${tops[i]}px`);
+      if (still.matches) { a.style.removeProperty('--in'); a.style.removeProperty('--out'); }
+    });
+    update();
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', measure);
+  still.addEventListener('change', measure);
+  const ro = new ResizeObserver(measure);
+  [bar, ...items].forEach((el) => ro.observe(el));
+  measure();
+
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter!;
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    items.forEach((a) => { a.hidden = f !== 'all' && a.dataset.kind !== f; });
+    const n = shown().length;
+    document.getElementById('case-count')!.textContent = `${n} case ${n === 1 ? 'study' : 'studies'} shown`;
+    // Start the new list from its first card.
+    const y = root.getBoundingClientRect().top + scrollY - headerHeight();
+    if (scrollY > y) window.scrollTo({ top: y, behavior: 'instant' });
+    measure();
+    document.dispatchEvent(new Event('layout'));
+  }));
+</script>

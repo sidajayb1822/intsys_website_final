@@ -1,0 +1,19 @@
+---
+// Line drawing of an S-type force sensor with its measured force curve.
+---
+<svg viewBox="0 0 480 360" role="img" aria-label="Line drawing of an S-type force sensor with its force curve" class="art">
+  <path d="M260 290H440M260 290V90" class="thin" />
+  <path d="M260 240h180M260 190h180M260 140h180" class="thin" stroke-dasharray="4 6" />
+  <path d="M50 96H190V142H98V154H190V264H50V218H142V206H50z" />
+  <path d="M107 96V66h26v30M107 264v30h26v-30" />
+  <circle cx="120" cy="180" r="12" />
+  <path d="M120 54V18M108 31l12-14 12 14M120 306v36M108 329l12 14 12-14" class="hot" />
+  <path d="M260 290C292 288 306 250 326 206S364 112 388 112S416 138 440 140" class="hot" />
+  <circle cx="388" cy="112" r="5" class="hot dot" />
+</svg>
+<style>
+  .art { width: 100%; height: auto; fill: none; stroke: #aeb6c1; stroke-width: 2; }
+  .thin { stroke: #5c6470; stroke-width: 1.5; }
+  .hot { stroke: var(--red-hi); stroke-width: 2.5; }
+  .dot { fill: var(--red-hi); }
+</style>

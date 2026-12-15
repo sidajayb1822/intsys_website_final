@@ -1,0 +1,23 @@
+---
+import { site, routes } from '../data/site';
+---
+<footer>
+  <div class="wrap cols">
+    <div class="id"><img src="/intsys-logo.svg" alt="Intsys Technologies Pvt Ltd" width="92" height="36" loading="lazy" /><address>{site.address}</address></div>
+    <div><a href={routes.security}>Security</a><a href={routes.weighing}>Weighing with SCAIME</a><a href={routes.cases}>Case Studies</a></div>
+    <div><a href={routes.about}>About</a><a href={routes.contact}>Book a site survey</a></div>
+    <div><a href={site.phone.href}>{site.phone.label}</a><a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a></div>
+  </div>
+  <div class="wrap"><p>© {new Date().getFullYear()} {site.legalName}</p></div>
+</footer>
+<style>
+  footer { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .cols { display: flex; flex-wrap: wrap; gap: 40px 48px; justify-content: space-between; padding-block: 64px 32px; font-size: 15px; line-height: 1.8; color: var(--text-3); }
+  .cols > div { display: flex; flex-direction: column; }
+  .id { flex: 0 1 300px; gap: 18px; }
+  .id img { height: 36px; width: auto; align-self: flex-start; }
+  address { font-style: normal; }
+  a { color: #b9c0ca; padding: 2px 0; }
+  a:hover { color: #fff; }
+  p { padding: 24px 0 40px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 13px; color: var(--text-4); }
+</style>

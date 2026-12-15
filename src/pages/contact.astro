@@ -1,0 +1,146 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+// Searching by company name finds the Google listing; the postal address alone lands in the wrong place.
+const mapQuery = encodeURIComponent('Intsys Technologies Private Limited, Mira Road East');
+---
+<Base title="Contact | Intsys Technologies" description="Book a site survey in Mumbai or Pune, or send a SCAIME weighing enquiry from anywhere in India.">
+  <section class="wrap top"><h1 class="xl">Talk to the<br />right team.</h1></section>
+
+  <section class="wrap main" id="form">
+    <form class="cols" id="enquiry" data-endpoint={endpoint} data-mailto={site.salesEmail} novalidate>
+      <div class="side">
+        <fieldset>
+          <legend class="display">What are you planning?</legend>
+          <label class="route"><input type="radio" name="Enquiry" value="Security project" data-route="sec" checked /><span><strong class="display">Security project</strong><small>Mumbai & Pune</small></span></label>
+          <label class="route"><input type="radio" name="Enquiry" value="Weighing with SCAIME" data-route="weighing" /><span><strong class="display">Weighing with SCAIME</strong><small>Anywhere in India</small></span></label>
+        </fieldset>
+        <dl>
+          <div><dt>Head office</dt><dd>G1–G3, B Wing, Jay Shubh Laxmi CHS Ltd, Kanakia Road, Beverly Park, Mira Road East, Thane 401107</dd></div>
+          <div><dt>Phone</dt><dd><a href={site.phone.href}>{site.phone.label}</a></dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a><a href={`mailto:${site.marketingEmail}`}>{site.marketingEmail} (marketing)</a></dd></div>
+        </dl>
+      </div>
+
+      <div class="fields">
+        <label>Name<input type="text" name="Name" autocomplete="name" required /></label>
+        <label>Company<input type="text" name="Company" autocomplete="organization" /></label>
+        <label>Work email<input type="email" name="Email" autocomplete="email" required /></label>
+        <label>Phone<input type="tel" name="Phone" autocomplete="tel" /></label>
+        <label data-for="sec">Site location<select name="Site location"><option>Mumbai</option><option>Thane / Navi Mumbai</option><option>Pune</option><option>Multiple sites</option></select></label>
+        <label data-for="sec">Primary need<select name="Primary need"><option>Integrated surveillance</option><option>Entrance automation & perimeter</option><option>Parcel track & trace</option><option>Vehicle access management</option><option>Audit of an existing setup</option></select></label>
+        <label data-for="weighing" hidden>State / city<input type="text" name="State / city" disabled /></label>
+        <label data-for="weighing" hidden>Interested in<select name="Interested in" disabled><option>Weighing & Automation</option><option>Tests & Measurements</option><option>Fibre-optic measurement</option></select></label>
+        <label class="full"><span data-msg>Tell us about the site: number of sites, rough camera count, existing setup</span><textarea name="Message" rows="4"></textarea></label>
+        <label class="trap" aria-hidden="true">Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+        <div class="full send"><button type="submit" class="btn" data-submit>Request a site survey</button><p role="status" data-status></p></div>
+      </div>
+    </form>
+  </section>
+
+  <section class="map" aria-label="Map">
+    <iframe title="Map of the Intsys office, Mira Road East, Thane" src={`https://www.google.com/maps?q=${mapQuery}&z=15&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+</Base>
+
+<style>
+  .top { padding-top: clamp(80px, 10.4vw, 150px); padding-bottom: clamp(48px, 5.5vw, 80px); }
+  .main { padding-bottom: clamp(72px, 8.4vw, 120px); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 56px 80px; border-top: 1px solid var(--line); padding-top: 56px; }
+  .side { display: flex; flex-direction: column; gap: 40px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; font-size: 26px; margin-bottom: 20px; }
+  .route { display: flex; gap: 18px; align-items: flex-start; padding: 22px 0; border-top: 1px solid rgba(255, 255, 255, 0.14); cursor: pointer; }
+  .route span { opacity: 0.65; transition: opacity 0.2s; }
+  .route:has(:checked) span, .route:hover span { opacity: 1; }
+  .route strong { display: block; font-size: 22px; line-height: 1.3; }
+  .route small { display: block; font-size: 15px; color: var(--text-2); margin-top: 4px; }
+  .route input { appearance: none; flex: none; width: 18px; height: 18px; margin: 6px 0 0; border: 2px solid var(--text-4); border-radius: 50%; cursor: pointer; }
+  .route input:checked { border-color: var(--red-hi); background: radial-gradient(var(--red-hi) 0 4px, transparent 5px); }
+  dl { display: flex; flex-direction: column; gap: 28px; font-size: 16px; line-height: 1.6; }
+  dt { font-size: 14px; color: var(--text-4); margin-bottom: 4px; }
+  dd { display: flex; flex-direction: column; overflow-wrap: anywhere; }
+  dd a { color: var(--text); padding: 2px 0; }
+
+  .fields { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; align-content: start; }
+  .fields > label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--text-3); }
+  .full { grid-column: 1 / -1; }
+  .fields input, .fields select, .fields textarea { width: 100%; height: 52px; padding: 0 2px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.42); border-radius: 0; background: transparent; color: var(--text); font-size: 17px; }
+  .fields textarea { height: auto; padding: 12px 2px; resize: vertical; }
+  .fields option { background: var(--panel); }
+  .fields :is(input, select, textarea):focus { outline: none; border-bottom-color: var(--red-hi); box-shadow: 0 1px 0 var(--red-hi); }
+  .fields [aria-invalid='true'] { border-bottom-color: var(--red-hi); }
+  .fields > .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .send { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+  .send p { flex: 1 1 240px; font-size: 15px; color: var(--text-2); }
+  .send .btn:disabled { opacity: 0.6; cursor: wait; }
+
+  .map { height: clamp(320px, 33vw, 480px); background: var(--panel); }
+  iframe { width: 100%; height: 100%; border: 0; filter: invert(0.92) hue-rotate(180deg) saturate(0.6) contrast(0.88); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); padding-top: 40px; } }
+  @media (max-width: 480px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  const form = document.getElementById('enquiry') as HTMLFormElement;
+  const status = form.querySelector<HTMLElement>('[data-status]')!;
+  const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+  const radios = [...form.querySelectorAll<HTMLInputElement>('[data-route]')];
+  const copy: Record<string, { msg: string; btn: string }> = {
+    sec: { msg: 'Tell us about the site: number of sites, rough camera count, existing setup', btn: 'Request a site survey' },
+    weighing: { msg: 'Tell us about your application', btn: 'Send weighing enquiry' },
+  };
+
+  const syncRoute = () => {
+    const route = radios.find((r) => r.checked)!.dataset.route!;
+    form.querySelectorAll<HTMLElement>('[data-for]').forEach((el) => {
+      const on = el.dataset.for === route;
+      el.hidden = !on;
+      el.querySelector<HTMLInputElement>('input, select')!.disabled = !on;
+    });
+    form.querySelector('[data-msg]')!.textContent = copy[route].msg;
+    submit.textContent = copy[route].btn;
+  };
+  radios.forEach((r) => r.addEventListener('change', syncRoute));
+  if (new URLSearchParams(location.search).get('type') === 'weighing') radios[1].checked = true;
+  syncRoute();
+  window.addEventListener('pageshow', syncRoute); // browsers may restore the earlier choice after "back"
+
+  form.addEventListener('input', (e) => (e.target as HTMLElement).removeAttribute('aria-invalid'));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const invalid = [...form.querySelectorAll<HTMLInputElement>('.fields input, select, textarea')].filter((f) => !f.checkValidity());
+    invalid.forEach((f) => f.setAttribute('aria-invalid', 'true'));
+    if (invalid.length) {
+      status.textContent = 'Please add your name and a valid work email so we can reply.';
+      invalid[0].focus();
+      return;
+    }
+    const data = new FormData(form);
+    if (data.get('_gotcha')) return;
+    data.delete('_gotcha');
+
+    if (!form.dataset.endpoint) {
+      const body = [...data].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\r\n');
+      const subject = `${data.get('Enquiry')} enquiry from ${data.get('Company') || data.get('Name')}`;
+      location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      status.textContent = `Your email app should open with the enquiry filled in. Press send there, or write to ${form.dataset.mailto}.`;
+      return;
+    }
+    submit.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.dataset.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      syncRoute();
+      status.textContent = 'Thank you. Your enquiry has been sent.';
+    } catch {
+      status.textContent = `That didn't send. Please try again, or write to ${form.dataset.mailto}.`;
+    } finally {
+      submit.disabled = false;
+    }
+  });
+</script>

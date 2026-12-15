@@ -1,0 +1,52 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import { getImage } from 'astro:assets';
+import ogSource from '../assets/img/command-room.webp';
+
+interface Props { title: string; description: string; cta?: { label: string; href: string } }
+const { title, description, cta } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: ogSource, width: 1200, height: 630, fit: 'cover', format: 'jpeg' });
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization',
+  name: site.legalName, url: Astro.site, foundingDate: '2003',
+  logo: new URL('/intsys-logo.svg', Astro.site), telephone: '+918655901247', email: site.salesEmail,
+  address: { '@type': 'PostalAddress', streetAddress: 'G1–G3, B Wing, Jay Shubh Laxmi CHS, Kanakia Road, Beverly Park, Mira Road East', addressLocality: 'Thane', postalCode: '401107', addressRegion: 'Maharashtra', addressCountry: 'IN' },
+};
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" href="/intsys-mark.svg" type="image/svg+xml" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<meta name="theme-color" content="#0C0E11" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={new URL(og.src, Astro.site)} />
+<meta name="twitter:card" content="summary_large_image" />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(org)} />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<Header cta={cta} />
+<main id="main"><slot /></main>
+<Footer />
+<script>import '../scripts/motion';</script>
+</body>
+</html>

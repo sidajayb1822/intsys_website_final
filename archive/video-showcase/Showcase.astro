@@ -1,0 +1,110 @@
+---
+import Photo from '../Photo.astro';
+import guard from '../../assets/img/entrance-guard.webp';
+import command from '../../assets/img/command-room.webp';
+import gate from '../../assets/img/vehicle-gate.webp';
+import check from '../../assets/img/entrance-check.webp';
+import floor from '../../assets/img/warehouse-floor.webp';
+import trace from '../../assets/img/track-trace.webp';
+import racks from '../../assets/img/nvr-racks.webp';
+import network from '../../assets/img/network-switch.webp';
+const clips = [
+  { img: guard, file: 'reel', title: 'Intsys reel', sub: 'The full story in 20 seconds' },
+  { img: command, file: 'command-room', title: 'Command room', sub: 'Multi-site monitoring, one screen' },
+  { img: gate, file: 'vehicle-gate', title: 'Vehicle gate', sub: 'Boom barriers and logged entries' },
+  { img: check, file: 'shift-change', title: 'Shift change', sub: 'Turnstiles and metal detection' },
+  { img: floor, file: 'warehouse-floor', title: 'Warehouse floor', sub: 'Cameras across the floor' },
+  { img: trace, file: 'track-trace', title: 'Track & trace', sub: 'Movement tracked on the floor' },
+  { img: racks, file: 'nvr-racks', title: 'NVR racks', sub: 'RAID and failover in service' },
+  { img: network, file: 'backbone', title: 'Backbone', sub: 'Structured cabling done right' },
+];
+---
+<section id="showcase" class="wrap sec">
+  <h2 data-reveal>See the systems at work.</h2>
+  <div class="player" id="player" data-wipe>
+    {clips.map((c, i) => (
+      <div class="poster" hidden={i !== 0} data-poster><Photo src={c.img} alt="" sizes="(max-width: 1320px) 100vw, 1256px" /></div>
+    ))}
+    <button type="button" class="play" aria-label={`Play ${clips[0].title}`}><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></button>
+    <div class="caption" aria-live="polite"><div class="display" data-title>{clips[0].title}</div><div data-sub>{clips[0].sub}</div></div>
+    <video controls playsinline preload="none" hidden></video>
+  </div>
+  <div class="thumbs" role="group" aria-label="Choose a clip">
+    {clips.map((c, i) => (
+      <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-file={`/media/${c.file}.mp4`} data-title={c.title} data-sub={c.sub}>
+        <Photo src={c.img} alt="" sizes="150px" /><span>{c.title}</span>
+      </button>
+    ))}
+  </div>
+</section>
+
+<style>
+  h2 { margin-bottom: 48px; }
+  .player { position: relative; aspect-ratio: 21 / 9; overflow: hidden; background: var(--slot); }
+  .player.playing { aspect-ratio: 16 / 9; }
+  .poster { position: absolute; inset: 0; }
+  .poster :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .poster::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 14, 17, 0) 50%, rgba(12, 14, 17, 0.85)); }
+  .play { position: absolute; left: clamp(16px, 2.8vw, 40px); bottom: clamp(16px, 2.5vw, 36px); width: 72px; height: 72px; border: 0; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; transition: background 0.2s; }
+  .play:hover { background: #c23f3c; }
+  .caption { position: absolute; left: calc(clamp(16px, 2.8vw, 40px) + 96px); bottom: calc(clamp(16px, 2.5vw, 36px) + 6px); right: 20px; font-size: 15px; color: var(--text-2); pointer-events: none; }
+  .caption .display { font-size: clamp(22px, 2vw, 28px); line-height: 1.2; color: var(--text); }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .thumbs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 16px; margin-top: 20px; }
+  .thumbs button { display: flex; flex-direction: column; padding: 0 0 10px; border: 0; border-bottom: 2px solid transparent; background: none; text-align: left; }
+  .thumbs button[aria-pressed='true'] { border-bottom-color: var(--red-hi); }
+  .thumbs :global(img) { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; opacity: 0.55; transition: opacity 0.2s; }
+  .thumbs button:hover :global(img), .thumbs button[aria-pressed='true'] :global(img) { opacity: 1; }
+  .thumbs span { display: block; padding-top: 10px; font-size: 13px; line-height: 1.35; color: var(--text-2); }
+  @media (max-width: 860px) {
+    h2 { margin-bottom: 32px; }
+    .player { aspect-ratio: 16 / 10; }
+    .play { width: 56px; height: 56px; }
+    .caption { left: calc(clamp(16px, 2.8vw, 40px) + 72px); bottom: 16px; font-size: 14px; }
+    .thumbs { display: flex; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 12px; scroll-snap-type: x proximity; scroll-padding-left: var(--gutter); }
+    .thumbs button { flex: 0 0 150px; scroll-snap-align: start; }
+  }
+</style>
+
+<script>
+  const player = document.getElementById('player')!;
+  const video = player.querySelector('video')!;
+  const play = player.querySelector<HTMLButtonElement>('.play')!;
+  const posters = player.querySelectorAll<HTMLElement>('[data-poster]');
+  const thumbs = [...document.querySelectorAll<HTMLButtonElement>('.thumbs button')];
+  let current = thumbs[0];
+
+  // The frame grows to the clip's full shape while playing, so nothing is cropped.
+  const setPlaying = (on: boolean) => {
+    video.hidden = !on;
+    player.classList.toggle('playing', on);
+    document.dispatchEvent(new Event('layout'));
+  };
+  const start = () => {
+    video.src = current.dataset.file!;
+    setPlaying(true);
+    video.focus({ preventScroll: true });
+    video.play().catch(() => {});
+  };
+  const stop = () => {
+    const hadFocus = document.activeElement === video;
+    setPlaying(false);
+    video.removeAttribute('src');
+    video.load();
+    if (hadFocus) play.focus({ preventScroll: true });
+  };
+
+  play.addEventListener('click', start);
+  video.addEventListener('ended', stop);
+  thumbs.forEach((t, i) => t.addEventListener('click', () => {
+    const wasPlaying = !video.hidden;
+    current = t;
+    thumbs.forEach((b) => b.setAttribute('aria-pressed', String(b === t)));
+    posters.forEach((p, n) => { p.hidden = n !== i; });
+    player.querySelector('[data-title]')!.textContent = t.dataset.title!;
+    player.querySelector('[data-sub]')!.textContent = t.dataset.sub!;
+    play.setAttribute('aria-label', `Play ${t.dataset.title}`);
+    if (wasPlaying) { video.src = t.dataset.file!; video.play().catch(() => {}); }
+  }));
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting && !video.paused) video.pause(); }).observe(player);
+</script>

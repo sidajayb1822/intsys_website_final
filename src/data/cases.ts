@@ -21,7 +21,7 @@ interface Case {
 }
 
 export const cases: Case[] = [
-  { kind: 'track', slug: 'logistics', alt: 'Workers scanning and sorting parcels along a conveyor in a logistics hub', sector: 'Logistics & warehousing, pan-India', title: 'Parcel track & trace',
+  { kind: 'track', slug: 'logistics', alt: 'Workers scanning and sorting parcels along a conveyor in a logistics hub', sector: 'Logistics & warehousing', title: 'Parcel track & trace',
     stats: [{ value: '12,000+', label: 'cameras' }, { value: '400+', label: 'locations' }],
     built: ['Barcode scanners integrated directly with CCTV video feeds', 'Vehicle access management', 'Perimeter protection'],
     result: 'Pilferage curbed, and operations teams pull up video proof of any parcel scan in seconds.' },

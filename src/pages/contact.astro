@@ -9,7 +9,7 @@ const mapQuery = encodeURIComponent('Intsys Technologies Private Limited, Mira R
   <section class="wrap top"><h1 class="xl">Talk to the<br />right team.</h1></section>
 
   <section class="wrap main" id="form">
-    <form class="cols" id="enquiry" data-endpoint={endpoint} data-mailto={site.salesEmail} novalidate>
+    <form class="cols" id="enquiry" data-endpoint={endpoint} data-mailto={site.email} novalidate>
       <div class="side">
         <fieldset>
           <legend class="display">What are you planning?</legend>
@@ -19,7 +19,7 @@ const mapQuery = encodeURIComponent('Intsys Technologies Private Limited, Mira R
         <dl>
           <div><dt>Head office</dt><dd>G1–G3, B Wing, Jay Shubh Laxmi CHS Ltd, Kanakia Road, Beverly Park, Mira Road East, Thane 401107</dd></div>
           <div><dt>Phone</dt><dd><a href={site.phone.href}>{site.phone.label}</a></dd></div>
-          <div><dt>Email</dt><dd><a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a><a href={`mailto:${site.marketingEmail}`}>{site.marketingEmail} (marketing)</a></dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
         </dl>
       </div>
 

@@ -21,18 +21,18 @@ interface Case {
 }
 
 export const cases: Case[] = [
-  { kind: 'track', slug: 'logistics', alt: 'Workers scanning and sorting parcels along a conveyor in a logistics hub', sector: 'Logistics & warehousing, pan-India', title: 'Parcel track & trace across a national logistics network',
+  { kind: 'track', slug: 'logistics', alt: 'Workers scanning and sorting parcels along a conveyor in a logistics hub', sector: 'Logistics & warehousing, pan-India', title: 'Parcel track & trace',
     stats: [{ value: '12,000+', label: 'cameras' }, { value: '400+', label: 'locations' }],
     built: ['Barcode scanners integrated directly with CCTV video feeds', 'Vehicle access management', 'Perimeter protection'],
     result: 'Pilferage curbed, and operations teams pull up video proof of any parcel scan in seconds.' },
-  { kind: 'surv', slug: 'chemicals', alt: 'Process vessels, pipe racks and an internal road at a chemical plant', sector: 'Chemicals, market leader in surfactants', title: 'Resilient surveillance for continuous-process plants',
+  { kind: 'surv', slug: 'chemicals', alt: 'Process vessels, pipe racks and an internal road at a chemical plant', sector: 'Specialty chemicals, market leader', title: 'Resilient surveillance for continuous-process plants',
     stats: [{ value: '347+', label: 'cameras' }, { value: '2', label: 'manufacturing locations' }],
     built: ['Failover NVRs and redundant core switches', 'Ring network topology with generator backup', 'Automated health checks on every camera, hard disk and switch'],
     result: 'Everything viewable from one unified Central Monitoring Station.' },
   { kind: 'surv', slug: 'bearings', alt: 'Operator checking a bearing ring beside a grinding machine', sector: 'Manufacturing, large bearing enterprise', title: 'Complete IT network and CCTV across five factories',
-    stats: [{ value: '370', label: 'cameras' }, { value: '5', label: 'factories' }],
+    stats: [{ value: '370', label: 'cameras' }, { value: '5', label: 'factories, monitored from head office' }],
     built: ['Complete wired and wireless IT network', 'Dual primary and backup routers', 'Redundant core switches'],
-    result: 'All 370 cameras monitored centrally from head office.' },
+    result: 'All 370 cameras are monitored centrally, with footage stored locally on-premises.' },
   { kind: 'surv', slug: 'oil-gas', alt: 'Technician closing an electrical box at a fuel storage terminal', sector: 'Oil & gas, global major', title: 'Safety-critical surveillance under strict EH&S',
     stats: [{ value: '180', label: 'cameras' }, { value: '2', label: 'critical sites' }],
     built: ['Unified Central Monitoring Station', 'Executed under permit-to-work rules', 'Zero-tolerance EH&S protocols'] },
@@ -43,7 +43,7 @@ export const cases: Case[] = [
   { kind: 'surv', slug: 'automotive', alt: 'Car bodies and workers on an assembly line', sector: 'Automobile, market leader', title: 'Surveillance across a multi-location automotive operation',
     stats: [{ value: '2,000+', label: 'cameras' }, { value: '22', label: 'locations' }],
     built: ['Integrated CCTV surveillance', 'Multi-location deployment'] },
-  { kind: 'access', slug: 'bpo', alt: 'Office staff entering through glass access gates in a lobby', sector: 'BPO', title: 'People access & entrance automation at scale',
+  { kind: 'access', slug: 'bpo', alt: 'Office staff entering through glass access gates in a lobby', sector: 'BPO', title: 'Entrance automation solutions',
     stats: [{ value: '50,000+', label: 'daily footfalls' }],
-    built: ['People access management', 'Entrance automation'] },
+    built: ['Entrance automation'] },
 ];

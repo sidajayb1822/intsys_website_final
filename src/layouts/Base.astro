@@ -17,7 +17,7 @@ const og = await getImage({ src: ogSource, width: 1200, height: 630, fit: 'cover
 const org = {
   '@context': 'https://schema.org', '@type': 'Organization',
   name: site.legalName, url: Astro.site, foundingDate: '2003',
-  logo: new URL('/intsys-logo.svg', Astro.site), telephone: '+918655901247', email: site.salesEmail,
+  logo: new URL('/intsys-logo.svg', Astro.site), telephone: '+918655901247', email: site.email,
   address: { '@type': 'PostalAddress', streetAddress: 'G1–G3, B Wing, Jay Shubh Laxmi CHS, Kanakia Road, Beverly Park, Mira Road East', addressLocality: 'Thane', postalCode: '401107', addressRegion: 'Maharashtra', addressCountry: 'IN' },
 };
 ---

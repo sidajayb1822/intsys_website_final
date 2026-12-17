@@ -6,7 +6,7 @@ import { site, routes } from '../data/site';
     <div class="id"><img src="/intsys-logo.svg" alt="Intsys Technologies Pvt Ltd" width="92" height="36" loading="lazy" /><address>{site.address}</address></div>
     <div><a href={routes.security}>Security</a><a href={routes.weighing}>Weighing with SCAIME</a><a href={routes.cases}>Case Studies</a></div>
     <div><a href={routes.about}>About</a><a href={routes.contact}>Book a site survey</a></div>
-    <div><a href={site.phone.href}>{site.phone.label}</a><a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a></div>
+    <div><a href={site.phone.href}>{site.phone.label}</a><a href={`mailto:${site.email}`}>{site.email}</a></div>
   </div>
   <div class="wrap"><p>© {new Date().getFullYear()} {site.legalName}</p></div>
 </footer>
